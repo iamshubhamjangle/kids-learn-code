@@ -1,0 +1,35 @@
+# The world map. A lesson with a `file` is playable; the rest show as "coming soon".
+# Titles here are English; the build copies them into locales/en/course.json.
+worlds:
+  - id: 0
+    name: Tile Town
+    lessons:
+      - title: Pip's morning, in order
+      - title: Tap print to talk
+      - title: Word tiles, number tiles
+  - id: 1
+    name: Hello, Pip!
+    lessons:
+      - file: w1-l1-pip-wakes-up
+      - title: Your turn to talk
+      - title: Words need quotes
+      - title: Numbers don't
+      - title: Many lines
+      - title: Copy the screen
+      - title: Text pictures
+  - id: 2
+    name: Number Garden
+    lessons:
+      - title: The computer does maths
+      - file: w2-l2-maths-or-words
+      - title: Take away and times
+      - title: Sharing sweets
+      - title: Leftovers
+      - title: Brackets go first
+      - title: Words and sums together
+  - id: 3
+    name: Memory Boxes
+    lessons:
+      - title: Put a value in a box
+      - title: Change the box
+      - title: Boxes in maths

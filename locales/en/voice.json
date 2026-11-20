@@ -1,0 +1,4 @@
+{
+  "polly": { "voice": "Kajal", "engine": "neural", "language_code": "en-IN" },
+  "browser": { "lang": "en-IN", "rate": 0.9, "pitch": 1.1 }
+}

@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f2e8;
+  --color-card: #fffdf8;
+  --color-ink: #26241f;
+  --color-muted: #6f6a5f;
+  --color-soft: #ece5d6;
+  --color-leaf: #b5e48c;
+  --color-leaf-ink: #2f5d12;
+  --color-sky: #8fd0fa;
+  --color-sky-soft: #e3f3fe;
+  --color-sun: #ffd166;
+  --color-berry: #ef6f6c;
+  --color-berry-soft: #fde7e6;
+  --color-grape: #b9a7f5;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+
+/* Chunky panels and buttons, like the System Design app */
+.panel {
+  background: var(--color-card);
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  background: var(--color-card);
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-go {
+  background: var(--color-leaf);
+}
+.btn-big {
+  min-height: 56px;
+  font-size: 1.2rem;
+  padding: 0 1.5rem;
+}
+.btn-small {
+  min-height: 34px;
+  padding: 0 0.7rem;
+  font-size: 0.9rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--color-card);
+}
+
+.screen {
+  font-family: var(--font-mono);
+  background: #1f2430;
+  color: #e9f1ff;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+}
+
+.spoken {
+  background: var(--color-sun);
+  border-radius: 4px;
+}
+
+/* CodeMirror: bigger, friendlier code */
+.cm-editor {
+  font-size: 1.15rem;
+  border-radius: 10px;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+}
+.cm-run-line {
+  background: #fff2b3 !important;
+}
+.cm-error-line {
+  background: var(--color-berry-soft) !important;
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Maths or words?",
+  "card.meaning": "Without quotes, + adds numbers. Inside quotes, it is just a symbol to say.",
+  "mission.0": "Add with +",
+  "mission.1": "Quotes or maths",
+  "mission.2": "The challenge",
+  "story.pip": "The shopkeeper wants to know 2 + 3. Can you ask the computer?",
+  "watch.pip": "Look! Without quotes, the computer does the maths.",
+  "poke.pip": "Change the numbers. Make it add 10 and 4.",
+  "poke.goal_reached": "14! You made the computer add 10 and 4.",
+  "predict.pip": "Now with quotes. What will I say?",
+  "predict.right": "Yes! Quotes mean say it exactly as it is.",
+  "predict.wrong": "Not quite. Watch what happens.",
+  "fix.pip": "I wanted the answer 9, but I said 4 + 5. Help!",
+  "fix.hints.0": "Quotes make me say things exactly as they are.",
+  "fix.hints.1": "Take away both quotes, and the computer will do the maths.",
+  "challenge.pip": "The shopkeeper needs exactly this screen.",
+  "challenge.hints.0": "One line does maths, one line says words.",
+  "challenge.hints.1": "Quotes mean say it as it is.",
+  "challenge.hints.2": "print(6 + 6) then print(\"___\")",
+  "recap.pip": "Quotes mean say it as it is. No quotes means work it out."
+}

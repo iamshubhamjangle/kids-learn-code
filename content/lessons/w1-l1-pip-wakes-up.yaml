@@ -1,0 +1,81 @@
+id: w1-l1-pip-wakes-up
+world: 1
+title: Pip wakes up
+ages: 5+
+minutes: 5
+new_words: [print]
+card:
+  word: print
+  meaning: print makes Pip say whatever is inside the brackets. Words go inside quotes.
+  example: print("Hi")
+mission:
+  - Watch Pip talk
+  - Guess what Pip says
+  - Say hello to the crew
+# Words that appear inside quotes in code. Translators change these, and the
+# code, tests and choices pick them up through {{placeholders}}.
+words:
+  hello: Hello
+  bye: Bye
+  hi: Hi
+  crew: Hello, crew!
+  iam: I am Pip
+steps:
+  - id: story
+    kind: story
+    scene: crash-site
+    pip: "Beep... boop... I crash-landed and lost all my words! Will you help me talk again?"
+
+  - id: watch
+    kind: watch
+    mission: 0
+    pip: "When you press Run, I say what is inside the quotes. Watch!"
+    code: print("{{hello}}")
+
+  - id: poke
+    kind: poke
+    pip: "Your turn. Change the word inside the quotes, then press Run."
+    code: print("{{hello}}")
+    solution: print("{{hi}}")
+
+  - id: predict
+    kind: predict
+    mission: 1
+    pip: "What will I say this time?"
+    code: print("{{bye}}")
+    choices: ["{{hello}}", "{{bye}}", "print"]
+    answer: 1
+    right: "Yes! I say exactly what is inside the quotes."
+    wrong: "Not quite. Let's run it and see."
+
+  - id: fix
+    kind: fix
+    pip: "Oops! I wanted to say Hi, but I got stuck. Something is missing. Can you fix it?"
+    code: print({{hi}})
+    solution: print("{{hi}}")
+    tests:
+      - expected_output: "{{hi}}\n"
+    hints:
+      - "Words I should say need quotes around them."
+      - 'Put a " before Hi and another " after it.'
+
+  - id: challenge
+    kind: challenge
+    mission: 2
+    pip: "The crew is listening! Make me say exactly this."
+    starter: ""
+    solution: |
+      print("{{crew}}")
+      print("{{iam}}")
+    tests:
+      - expected_output: "{{crew}}\n{{iam}}\n"
+    bonus_rule:
+      max_statements: 2
+    hints:
+      - "Each print makes one line. You need two lines."
+      - "Copy the words exactly, capital letters and comma too."
+      - 'print("{{crew}}") then print("___")'
+
+  - id: recap
+    kind: recap
+    pip: "Words go inside quotes, and print makes me say them. Thank you, crew!"

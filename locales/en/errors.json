@@ -1,0 +1,12 @@
+{
+  "name_not_defined": "I don't know the word {name}. If you want me to say it, put it in quotes.",
+  "unterminated_string": "A quote is missing its partner. Every quote needs a closing one.",
+  "not_a_function": "{name} isn't something I know how to do. Check the spelling.",
+  "locked_box": "That box is locked with const. Use let if it needs to change.",
+  "box_twice": "You made the same box twice. Use its name without let the second time.",
+  "invalid_syntax": "I can't read line {line}. Check the quotes and brackets.",
+  "timeout": "I've been going round and round! Check that your loop can stop.",
+  "forever_function": "My function keeps calling itself forever!",
+  "no_input": "My program asked for more typing than it got.",
+  "fallback": "Something went wrong on line {line}. Let's look at it together."
+}

@@ -1,0 +1,76 @@
+id: w2-l2-maths-or-words
+world: 2
+title: Maths or words?
+ages: 6+
+minutes: 6
+new_words: ["+"]
+card:
+  word: "+"
+  meaning: Without quotes, + adds numbers. Inside quotes, it is just a symbol to say.
+  example: print(2 + 3)
+mission:
+  - Add with +
+  - Quotes or maths
+  - The challenge
+steps:
+  - id: story
+    kind: story
+    scene: shop-apples
+    pip: "The shopkeeper wants to know 2 + 3. Can you ask the computer?"
+
+  - id: watch
+    kind: watch
+    mission: 0
+    pip: "Look! Without quotes, the computer does the maths."
+    code: print(2 + 3)
+
+  - id: poke
+    kind: poke
+    pip: "Change the numbers. Make it add 10 and 4."
+    code: print(2 + 3)
+    goal_output: "14\n"
+    goal_reached: "14! You made the computer add 10 and 4."
+    solution: print(10 + 4)
+
+  - id: predict
+    kind: predict
+    mission: 1
+    pip: "Now with quotes. What will I say?"
+    code: print("2 + 3")
+    choices: ["5", "2 + 3", "23"]
+    answer: 1
+    right: "Yes! Quotes mean say it exactly as it is."
+    wrong: "Not quite. Watch what happens."
+
+  - id: fix
+    kind: fix
+    pip: "I wanted the answer 9, but I said 4 + 5. Help!"
+    code: print("4 + 5")
+    solution: print(4 + 5)
+    tests:
+      - expected_output: "9\n"
+    hints:
+      - "Quotes make me say things exactly as they are."
+      - "Take away both quotes, and the computer will do the maths."
+
+  - id: challenge
+    kind: challenge
+    mission: 2
+    pip: "The shopkeeper needs exactly this screen."
+    starter: ""
+    solution: |
+      print(6 + 6)
+      print("6 + 6")
+    tests:
+      - expected_output: "12\n6 + 6\n"
+    bonus_rule:
+      statement: 1
+      must_use: add
+    hints:
+      - "One line does maths, one line says words."
+      - "Quotes mean say it as it is."
+      - 'print(6 + 6) then print("___")'
+
+  - id: recap
+    kind: recap
+    pip: "Quotes mean say it as it is. No quotes means work it out."
