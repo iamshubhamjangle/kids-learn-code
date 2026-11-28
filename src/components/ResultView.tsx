@@ -19,7 +19,6 @@ export function ResultView({ result, stars }: { result: JudgeResult; stars?: num
             <span className="opacity-30">{"★".repeat(3 - stars)}</span>
           </span>
         )}
-        {result.passed && result.bonus === false && <span className="text-sm font-semibold">{t("stars.bonus_tip")}</span>}
         {!result.passed && shown?.error && (
           <button type="button" className="ml-auto text-sm font-bold underline" onClick={() => setRaw(!raw)}>
             {raw ? t("result.hide_raw") : t("result.show_raw")}

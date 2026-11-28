@@ -9,6 +9,8 @@ import { loadProgress, saveProgress, totalStars, type Progress } from "@/lib/pro
 import type { Course, Lesson } from "@/lib/types";
 import { TopBar, WorldMap } from "@/components/Chrome";
 import { LessonPlayer } from "@/components/LessonPlayer";
+import { Pip } from "@/components/Pip";
+import { canSpeak } from "@/lib/speech";
 
 export default function Home() {
   return (
@@ -19,16 +21,19 @@ export default function Home() {
 }
 
 function App() {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const [course, setCourse] = useState<Course | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [strings, setStrings] = useState<Record<string, string>>({});
+  // Browsers only allow sound after the child has clicked something.
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const p = loadProgress();
     setProgress(p);
+    setStarted(canSpeak());
     fetch("/content/course.json")
       .then((r) => r.json())
       .then((c: Course) => {
@@ -78,7 +83,19 @@ function App() {
       />
       <WorldMap course={course} progress={progress} current={lessonId ?? ""} onPick={setLessonId} />
       <main className="min-h-0 min-w-0 p-3">
-        {lesson && lesson.id === lessonId && (
+        {!started && progress.autoRead && (
+          <div className="fixed inset-0 z-50 grid place-items-center bg-paper/90" data-testid="start">
+            <div className="panel flex flex-col items-center gap-3 px-10 py-8 text-center">
+              <Pip mood="wave" size={120} />
+              <h1 className="text-3xl font-extrabold">{t("start.title")}</h1>
+              <p className="max-w-xs text-lg font-bold">{t("start.text")}</p>
+              <button type="button" className="btn btn-go btn-big nudge mt-2" onClick={() => setStarted(true)} autoFocus>
+                ▶ {t("start.go")}
+              </button>
+            </div>
+          </div>
+        )}
+        {lesson && lesson.id === lessonId && (started || !progress.autoRead) && (
           <LessonPlayer
             key={lesson.id + lang}
             lesson={lesson}

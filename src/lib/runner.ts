@@ -43,8 +43,8 @@ class Runner {
     return this.send<RunResult>("run", { code, stdin });
   }
 
-  judge(code: string, tests: TestCase[], bonus_rule?: BonusRule): Promise<JudgeResult> {
-    return this.send<JudgeResult>("judge", { code, tests, bonus_rule });
+  judge(code: string, tests: TestCase[], bonus_rule?: BonusRule, require?: BonusRule): Promise<JudgeResult> {
+    return this.send<JudgeResult>("judge", { code, tests, bonus_rule, require });
   }
 }
 

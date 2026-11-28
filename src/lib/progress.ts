@@ -7,7 +7,8 @@ export interface Progress {
 }
 
 const KEY = "pipnauts.progress.v1";
-const EMPTY: Progress = { lessons: {}, cards: [], autoRead: false };
+// Read-aloud starts on: the youngest Pipnauts can't read yet.
+const EMPTY: Progress = { lessons: {}, cards: [], autoRead: true };
 
 export function loadProgress(): Progress {
   try {

@@ -23,6 +23,12 @@ export interface Step {
   solution?: string;
   tests?: TestCase[];
   bonus_rule?: BonusRule;
+  /** Third-star tip Pip says when the answer is right but the bonus rule is missed. */
+  bonus_tip?: string;
+  /** Must hold to pass at all (fix, challenge) or to reach the goal (poke). */
+  require?: BonusRule;
+  /** What Pip says when the output is right but `require` is not met. */
+  require_hint?: string;
   hints?: string[];
   choices?: string[];
   answer?: number;
@@ -77,5 +83,7 @@ export interface JudgeResult {
   tests_passed: number;
   tests_total: number;
   bonus: boolean | null;
+  /** The output was right, but the step's `require` rule was not met. */
+  missed_rule?: boolean;
   results: TestResult[];
 }

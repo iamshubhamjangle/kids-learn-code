@@ -1,8 +1,8 @@
 "use client";
 import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
-import { Decoration, EditorView, type DecorationSet } from "@codemirror/view";
-import { StateEffect, StateField } from "@codemirror/state";
+import { Decoration, EditorView, keymap, type DecorationSet } from "@codemirror/view";
+import { Prec, StateEffect, StateField } from "@codemirror/state";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 
 // A line highlight driven from outside: the line that is running, or the line
@@ -59,16 +59,19 @@ export const CodeEditor = forwardRef<
       javascript(),
       markField,
       EditorView.lineWrapping,
-      EditorView.domEventHandlers({
-        keydown: (e) => {
-          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-            e.preventDefault();
-            runRef.current?.();
-            return true;
-          }
-          return false;
-        },
-      }),
+      // Ctrl/Cmd+Enter runs the code. Highest precedence, so it wins over
+      // basicSetup's own Mod-Enter (which would insert a blank line).
+      Prec.highest(
+        keymap.of([
+          {
+            key: "Mod-Enter",
+            run: () => {
+              runRef.current?.();
+              return true;
+            },
+          },
+        ]),
+      ),
     ],
     [],
   );

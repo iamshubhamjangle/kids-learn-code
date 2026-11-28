@@ -196,8 +196,12 @@ export function checkRule(code, rule) {
   return true;
 }
 
-/** Run code against every test, then apply the bonus rule. */
-export function judge({ code, tests = [], bonus_rule }) {
+/**
+ * Run code against every test, then apply the rules.
+ *   require    - must hold to pass at all (e.g. the fix must really use +)
+ *   bonus_rule - decides the third star
+ */
+export function judge({ code, tests = [], bonus_rule, require }) {
   let passed = 0;
   const results = tests.map((t) => {
     const r = execute(code, t.input ?? "");
@@ -208,5 +212,14 @@ export function judge({ code, tests = [], bonus_rule }) {
     return { ...r, ok, got, want, first_diff: ok ? null : firstDiff(got, want), hidden: !!t.hidden };
   });
   const all = tests.length > 0 && passed === tests.length;
-  return { passed: all, tests_passed: passed, tests_total: tests.length, bonus: all ? checkRule(code, bonus_rule) : null, results };
+  const missedRule = all && !!require && checkRule(code, require) === false;
+  const ok = all && !missedRule;
+  return {
+    passed: ok,
+    tests_passed: passed,
+    tests_total: tests.length,
+    bonus: ok ? checkRule(code, bonus_rule) : null,
+    missed_rule: missedRule,
+    results,
+  };
 }

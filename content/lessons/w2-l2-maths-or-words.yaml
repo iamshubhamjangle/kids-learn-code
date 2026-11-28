@@ -30,12 +30,16 @@ steps:
     code: print(2 + 3)
     goal_output: "14\n"
     goal_reached: "14! You made the computer add 10 and 4."
+    # print(14) shows 14 too, but then the child did the maths, not the computer.
+    require:
+      must_use: add
+    require_hint: "That shows 14, but you did the maths! Let the computer do it: use + between 10 and 4."
     solution: print(10 + 4)
 
   - id: predict
     kind: predict
     mission: 1
-    pip: "Now with quotes. What will I say?"
+    pip: "Now with quotes. What will my computer show?"
     code: print("2 + 3")
     choices: ["5", "2 + 3", "23"]
     answer: 1
@@ -44,11 +48,15 @@ steps:
 
   - id: fix
     kind: fix
-    pip: "I wanted the answer 9, but I said 4 + 5. Help!"
+    pip: "I wanted the answer 9, but my computer showed 4 + 5. Help!"
     code: print("4 + 5")
     solution: print(4 + 5)
     tests:
       - expected_output: "9\n"
+    # print(9) shows 9 too; the fix is to let the computer work out 4 + 5.
+    require:
+      must_use: add
+    require_hint: "That shows 9, but I want the computer to work it out. Keep the 4 + 5 and take away the quotes."
     hints:
       - "Quotes make me say things exactly as they are."
       - "Take away both quotes, and the computer will do the maths."
@@ -66,6 +74,7 @@ steps:
     bonus_rule:
       statement: 1
       must_use: add
+    bonus_tip: "For the third star, let the computer work out 6 + 6 on the first line."
     hints:
       - "One line does maths, one line says words."
       - "Quotes mean say it as it is."

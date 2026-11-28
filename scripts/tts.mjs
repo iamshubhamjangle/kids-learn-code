@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { hash, fillWords } from "../src/lib/shared.mjs";
+import { hash, fillWords, toSpeech } from "../src/lib/shared.mjs";
 
 const ROOT = process.cwd();
 const only = process.argv[2];
@@ -46,6 +46,9 @@ function spokenStrings(lang) {
   }
   const errs = { ...read(join(ROOT, "locales/en/errors.json")), ...read(join(ROOT, "locales", lang, "errors.json")) };
   for (const v of Object.values(errs)) if (!/\{\w+\}/.test(text(v))) out.add(text(v));
+  // App lines Pip says (ui.json keys starting with "say."), when they have no {placeholders}.
+  const ui = { ...read(join(ROOT, "locales/en/ui.json")), ...read(join(ROOT, "locales", lang, "ui.json")) };
+  for (const [k, v] of Object.entries(ui)) if (k.startsWith("say.") && !/\{\w+\}/.test(text(v))) out.add(text(v));
   return [...out];
 }
 
@@ -62,7 +65,7 @@ for (const lang of readdirSync(join(ROOT, "locales"))) {
     console.warn(`[tts] ${lang}: no voice.json, skipping`);
     continue;
   }
-  const { polly } = JSON.parse(readFileSync(voiceFile, "utf8"));
+  const { polly, symbols } = JSON.parse(readFileSync(voiceFile, "utf8"));
   const dir = join(ROOT, "public/audio", lang);
   mkdirSync(dir, { recursive: true });
   const manifest = { voice: polly.voice, files: {} };
@@ -71,7 +74,9 @@ for (const lang of readdirSync(join(ROOT, "locales"))) {
     const id = hash(`${lang}|${polly.voice}|${text}`);
     manifest.files[id] = true;
     if (existsSync(join(dir, `${id}.mp3`))) continue;
-    const base = { Text: text, VoiceId: polly.voice, Engine: polly.engine, LanguageCode: polly.language_code };
+    // The clip is named after the display text but says code symbols as words;
+    // the app maps the word timings back onto the display text.
+    const base = { Text: toSpeech(text, symbols).text, VoiceId: polly.voice, Engine: polly.engine, LanguageCode: polly.language_code };
     writeFileSync(join(dir, `${id}.mp3`), await synth({ ...base, OutputFormat: "mp3" }));
     const marks = (await synth({ ...base, OutputFormat: "json", SpeechMarkTypes: ["word"] }))
       .toString("utf8")

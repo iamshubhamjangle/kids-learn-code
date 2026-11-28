@@ -35,6 +35,7 @@ export function Pip({ mood = "idle", size = 150 }: { mood?: Mood; size?: number 
       transition={transition}
       role="img"
       aria-label="Pip the robot"
+      overflow="visible"
     >
       {/* antenna */}
       <line x1="60" y1="22" x2="60" y2="8" stroke="#26241f" strokeWidth="3" />
@@ -80,16 +81,16 @@ export function Pip({ mood = "idle", size = 150 }: { mood?: Mood; size?: number 
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <motion.path
-        d="M86 108 Q100 104 106 92"
-        fill="none"
-        stroke="#26241f"
-        strokeWidth="4"
-        strokeLinecap="round"
-        animate={mood === "wave" || mood === "happy" ? { rotate: [0, -25, 10, -25, 0] } : { rotate: 0 }}
-        transition={{ duration: 1.2, repeat: mood === "wave" ? Infinity : 0 }}
-        style={{ originX: "86px", originY: "108px" }}
-      />
+      {/* right arm: raised with an open hand to wave (story) or cheer (happy),
+          swinging from the shoulder; see .pip-arm-* in globals.css */}
+      {mood === "wave" || mood === "happy" ? (
+        <g className={mood === "wave" ? "pip-arm-wave" : "pip-arm-cheer"}>
+          <path d="M86 106 Q106 102 111 82" fill="none" stroke="#26241f" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="112" cy="77" r="5.5" fill="#8fd0fa" stroke="#26241f" strokeWidth="2.5" />
+        </g>
+      ) : (
+        <path d="M86 108 Q100 104 106 92" fill="none" stroke="#26241f" strokeWidth="4" strokeLinecap="round" />
+      )}
     </motion.svg>
   );
 }

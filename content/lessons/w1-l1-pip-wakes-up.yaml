@@ -6,11 +6,11 @@ minutes: 5
 new_words: [print]
 card:
   word: print
-  meaning: print makes Pip say whatever is inside the brackets. Words go inside quotes.
+  meaning: print puts words on Pip's computer. Words go inside quotes.
   example: print("Hi")
 mission:
-  - Watch Pip talk
-  - Guess what Pip says
+  - Watch Pip's computer
+  - Guess what it shows
   - Say hello to the crew
 # Words that appear inside quotes in code. Translators change these, and the
 # code, tests and choices pick them up through {{placeholders}}.
@@ -23,13 +23,13 @@ words:
 steps:
   - id: story
     kind: story
-    scene: crash-site
-    pip: "Beep... boop... I crash-landed and lost all my words! Will you help me talk again?"
+    scene: crash-landing
+    pip: "Beep... boop... I crash-landed, and my computer lost all its words! Will you help me fix it?"
 
   - id: watch
     kind: watch
     mission: 0
-    pip: "When you press Run, I say what is inside the quotes. Watch!"
+    pip: "When you press Run, my computer shows what is inside the quotes. Watch!"
     code: print("{{hello}}")
 
   - id: poke
@@ -41,16 +41,16 @@ steps:
   - id: predict
     kind: predict
     mission: 1
-    pip: "What will I say this time?"
+    pip: "What will my computer show this time?"
     code: print("{{bye}}")
     choices: ["{{hello}}", "{{bye}}", "print"]
     answer: 1
-    right: "Yes! I say exactly what is inside the quotes."
+    right: "Yes! It shows exactly what is inside the quotes."
     wrong: "Not quite. Let's run it and see."
 
   - id: fix
     kind: fix
-    pip: "Oops! I wanted to say Hi, but I got stuck. Something is missing. Can you fix it?"
+    pip: "Oops! I wanted my computer to say Hi, but it got stuck. Something is missing. Can you fix it?"
     code: print({{hi}})
     solution: print("{{hi}}")
     tests:
@@ -62,8 +62,12 @@ steps:
   - id: challenge
     kind: challenge
     mission: 2
-    pip: "The crew is listening! Make me say exactly this."
-    starter: ""
+    pip: "The crew is watching! Make my computer show exactly this. Type the words inside the quotes."
+    # Two empty prints to fill in: lesson 1 is for 5-year-olds, so they don't
+    # start from a blank editor.
+    starter: |-
+      print("")
+      print("")
     solution: |
       print("{{crew}}")
       print("{{iam}}")
@@ -71,6 +75,7 @@ steps:
       - expected_output: "{{crew}}\n{{iam}}\n"
     bonus_rule:
       max_statements: 2
+    bonus_tip: "For the third star, use just two prints."
     hints:
       - "Each print makes one line. You need two lines."
       - "Copy the words exactly, capital letters and comma too."
@@ -78,4 +83,4 @@ steps:
 
   - id: recap
     kind: recap
-    pip: "Words go inside quotes, and print makes me say them. Thank you, crew!"
+    pip: "Words go inside quotes, and print puts them on my computer. It works again! Thank you, crew!"

@@ -76,6 +76,22 @@ Bonus rules (`bonus_rule`): `must_use` is one or more of `add sub mult div mod
 pow for while if def template assign list return call:<name>`;
 `statement: N` limits the check to the Nth statement; `max_statements: N`.
 
+More step fields:
+
+- `bonus_tip`: what Pip says when the answer is right but the bonus rule is
+  missed ("For the third star, let the computer work out 6 + 6").
+- `require` + `require_hint`: a rule (same format as `bonus_rule`) that must
+  hold to pass a fix or challenge, or to reach a poke's `goal_output`. Use it
+  when the right screen can be faked, e.g. `print(9)` instead of `print(4 + 5)`.
+  Pip says `require_hint` when the screen is right but the rule is missed.
+- `starter` on a challenge: code the child starts from (e.g. empty `print("")`
+  lines for the youngest). Use `|-` in YAML so there's no empty last line.
+
+When the screen is wrong, Pip explains what's different (a big/small letter,
+missing marks like `,` or `!`, spaces, a missing or extra line) and the
+different letters light up on both screens. Those sentences are the `diff.*`
+keys in `locales/<lang>/ui.json`.
+
 ## Add a language
 
 1. Create `locales/<code>/` (for example `locales/hi/`) with the same files as
@@ -106,6 +122,12 @@ npm run tts            # all languages; only new or changed text is synthesised
 
 Clips go to `public/audio/<lang>/`, with word timings so the spoken word lights
 up.
+
+Read-aloud is on by default. Browsers block sound until the first click, so a
+"Let's go!" screen comes first; it is skipped when read-aloud is turned off.
+Code symbols are said as words (`"` is "quote mark", `(` is "open bracket"),
+from `symbols` in `locales/<lang>/voice.json`. App lines that Pip says, such as
+cheers, are the `say.*` keys in `ui.json`, and `npm run tts` includes them.
 
 ## Safety notes
 

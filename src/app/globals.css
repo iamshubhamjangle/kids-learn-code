@@ -97,6 +97,25 @@ body {
   border-radius: 12px;
 }
 
+/* the exact letters that differ from the target screen */
+.diff-char {
+  background: var(--color-sun);
+  color: var(--color-ink);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px var(--color-sun);
+  animation: diff-blink 0.5s ease-in-out 3;
+}
+@keyframes diff-blink {
+  50% {
+    background: #fff3c4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diff-char {
+    animation: none;
+  }
+}
+
 .spoken {
   background: var(--color-sun);
   border-radius: 4px;
@@ -118,4 +137,151 @@ body {
 }
 .cm-error-line {
   background: var(--color-berry-soft) !important;
+}
+
+/* "Do this next": the one thing the child should click or type gently pulses,
+   and after a few idle seconds a hand points at it. */
+.nudge,
+.nudge-area {
+  position: relative;
+  z-index: 1;
+}
+.nudge {
+  animation: nudge-pulse 1.4s ease-in-out 0.3s infinite;
+}
+.nudge:active:not(:disabled) {
+  animation: none;
+}
+.nudge-area {
+  animation: nudge-ring 1.4s ease-in-out 0.3s infinite;
+}
+.nudge::after,
+.nudge-area::after {
+  content: "👆";
+  position: absolute;
+  right: 10px;
+  bottom: -16px;
+  font-size: 1.6rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation:
+    nudge-hand-in 0.3s ease-out 6s forwards,
+    nudge-hand-bob 0.7s ease-in-out 6s infinite alternate;
+}
+@keyframes nudge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 2px 2px 0 var(--color-ink), 0 0 0 0 rgb(255 209 102 / 0.9);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 2px 2px 0 var(--color-ink), 0 0 0 7px rgb(255 209 102 / 0.6);
+  }
+}
+@keyframes nudge-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--color-sun);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(255 209 102 / 0.55);
+  }
+}
+@keyframes nudge-hand-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nudge-hand-bob {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-3px, -6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none;
+    box-shadow: 2px 2px 0 var(--color-ink), 0 0 0 4px var(--color-sun);
+  }
+  .nudge-area {
+    animation: none;
+    box-shadow: 0 0 0 4px var(--color-sun);
+  }
+  .nudge::after,
+  .nudge-area::after {
+    animation: nudge-hand-in 0.3s ease-out 6s forwards;
+  }
+}
+
+/* Pip's computer */
+.cursor-blink {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.screen-glitch {
+  background: #3a1f2b;
+  box-shadow: inset 0 0 0 2px var(--color-berry);
+  animation: screen-glitch 0.45s steps(2) 2;
+}
+@keyframes screen-glitch {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .screen-glitch {
+    animation: none;
+  }
+}
+
+/* Pip's waving arm turns around the shoulder (86, 106 in Pip's drawing) */
+.pip-arm-wave,
+.pip-arm-cheer {
+  transform-box: view-box;
+  transform-origin: 86px 106px;
+}
+.pip-arm-wave {
+  animation: pip-wave 1s ease-in-out 0.3s 3;
+}
+.pip-arm-cheer {
+  animation: pip-wave 0.5s ease-in-out 2;
+}
+@keyframes pip-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(18deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pip-arm-wave,
+  .pip-arm-cheer {
+    animation: none;
+  }
 }

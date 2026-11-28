@@ -1,13 +1,17 @@
 "use client";
-// The frame: top bar (docked top), world map (docked left), step bar.
+// The frame: top bar (docked top) and world map (docked left).
 
-import { useEffect, useState } from "react";
-import type { Course, StepKind } from "@/lib/types";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import type { Course } from "@/lib/types";
 import type { Progress } from "@/lib/progress";
 import { useLocale } from "@/lib/i18n";
 
 export function TopBar({ stars, autoRead, onAutoRead }: { stars: number; autoRead: boolean; onAutoRead: (v: boolean) => void }) {
   const { t } = useLocale();
+  // Bounce the star counter when stars are added (not when the page first loads).
+  const firstStars = useRef(stars);
+  const grew = stars > firstStars.current;
   return (
     <header className="col-span-2 flex items-center gap-3 border-b-2 border-ink bg-card px-4">
       <span className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink bg-sky text-base font-extrabold">P</span>
@@ -24,9 +28,17 @@ export function TopBar({ stars, autoRead, onAutoRead }: { stars: number; autoRea
         >
           {autoRead ? "🔊" : "🔈"}
         </button>
-        <span className="chip h-9 !bg-sun px-3 text-base" data-testid="star-count" title={t("top.stars", { n: stars })}>
+        <motion.span
+          key={stars}
+          className="chip h-9 !bg-sun px-3 text-base"
+          data-testid="star-count"
+          title={t("top.stars", { n: stars })}
+          initial={grew ? { scale: 1.8, rotate: -12 } : false}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
+        >
           ★ {stars}
-        </span>
+        </motion.span>
       </div>
     </header>
   );
@@ -107,38 +119,5 @@ export function WorldMap({
         })}
       </ol>
     </aside>
-  );
-}
-
-export function Stepper({ kinds, index, reached, onJump }: { kinds: StepKind[]; index: number; reached: number; onJump: (i: number) => void }) {
-  const { t } = useLocale();
-  return (
-    <nav className="col-span-2 flex items-center rounded-2xl border-2 border-ink bg-card px-3 py-1.5" aria-label="Lesson steps">
-      {kinds.map((k, i) => {
-        const done = i < index;
-        const now = i === index;
-        return (
-          <div key={i} className="flex flex-1 items-center">
-            <button
-              type="button"
-              disabled={i > reached}
-              onClick={() => onJump(i)}
-              className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 enabled:hover:bg-soft disabled:cursor-default"
-              aria-current={now ? "step" : undefined}
-            >
-              <span
-                className={`grid h-7 w-7 shrink-0 place-items-center border-2 border-ink text-xs font-extrabold ${
-                  k === "challenge" ? "rotate-45 rounded-md" : "rounded-full"
-                } ${done ? "bg-leaf" : now ? "bg-sun" : "bg-card"}`}
-              >
-                <span className={k === "challenge" ? "-rotate-45" : ""}>{done ? "✓" : i + 1}</span>
-              </span>
-              <span className={`text-sm ${now ? "font-extrabold" : "text-muted"}`}>{t(`step.${k}`)}</span>
-            </button>
-            {i < kinds.length - 1 && <span className={`mx-1 h-0.5 flex-1 ${done ? "bg-leaf-ink/50" : "bg-soft"}`} />}
-          </div>
-        );
-      })}
-    </nav>
   );
 }

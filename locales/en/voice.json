@@ -1,4 +1,26 @@
 {
-  "polly": { "voice": "Kajal", "engine": "neural", "language_code": "en-IN" },
-  "browser": { "lang": "en-IN", "rate": 0.9, "pitch": 1.1 }
+  "polly": {
+    "voice": "Kajal",
+    "engine": "neural",
+    "language_code": "en-IN"
+  },
+  "browser": {
+    "lang": "en-IN",
+    "rate": 0.9,
+    "pitch": 1.1
+  },
+  "symbols": {
+    "\"": "quote mark",
+    "(": "open bracket",
+    ")": "close bracket",
+    "+": "plus",
+    "-": "minus",
+    "*": "times",
+    "/": "divided by",
+    "=": "equals",
+    ";": "semicolon",
+    ",": "comma",
+    "!": "exclamation mark",
+    "_": "blank"
+  }
 }

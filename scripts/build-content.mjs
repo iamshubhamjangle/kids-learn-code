@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync, rmSync, statSync } from "node:fs";
 import { join, basename } from "node:path";
 import { parse } from "yaml";
-import { execute, judge } from "../src/lib/engine.mjs";
+import { execute, judge, checkRule } from "../src/lib/engine.mjs";
 import { hash, fillWords, lessonStrings } from "../src/lib/shared.mjs";
 
 const ROOT = process.cwd();
@@ -52,6 +52,9 @@ for (const f of readdirSync(lessonDir).filter((n) => n.endsWith(".yaml"))) {
     if (EDITABLE.includes(step.kind) && !step.solution) fail(sw, `missing "solution"`);
     if (["fix", "challenge"].includes(step.kind) && !(step.tests?.length > 0)) fail(sw, "needs at least one test");
     if (step.kind === "predict" && (!Array.isArray(step.choices) || step.answer == null)) fail(sw, "needs choices and answer");
+    if (step.require && !EDITABLE.includes(step.kind)) fail(sw, `"require" only works on poke, fix and challenge steps`);
+    if (step.require && !step.require_hint) fail(sw, `has "require" but no "require_hint" for Pip to say when it is missed`);
+    if (step.require && step.kind === "poke" && !step.goal_output) fail(sw, `"require" on a poke step needs a "goal_output"`);
   }
   if (!lesson.steps?.some((s) => s.kind === "challenge")) fail(where, "every lesson needs a challenge step");
   lessons[lesson.id] = lesson;
@@ -107,7 +110,7 @@ for (const lang of readdirSync(join(ROOT, "locales"))) {
 
 // ---------- 4. run everything ----------
 const run = (code, stdin = "") => execute(code, stdin);
-const judgeCode = (code, tests, bonus_rule) => judge({ code, tests, bonus_rule });
+const judgeCode = (code, tests, bonus_rule, require) => judge({ code, tests, bonus_rule, require });
 const norm = (s) => s.replace(/\s+$/, "").split("\n").map((l) => l.trimEnd()).join("\n");
 
 for (const lesson of Object.values(lessons)) {
@@ -125,6 +128,7 @@ for (const lesson of Object.values(lessons)) {
       const r = run(W(step.solution));
       if (r.error) fail(where, `solution raises ${r.error.raw}`);
       if (step.goal_output && norm(r.stdout) !== norm(W(step.goal_output))) fail(where, "solution does not reach goal_output");
+      if (step.require && checkRule(W(step.solution), step.require) === false) fail(where, "solution misses its own require rule");
     }
     if (step.kind === "predict") {
       const r = run(code);
@@ -133,14 +137,17 @@ for (const lesson of Object.values(lessons)) {
       else if (norm(r.stdout) !== norm(right)) fail(where, `answer "${right}" but the code prints "${norm(r.stdout)}"`);
     }
     if (step.kind === "fix") {
-      const broken = judgeCode(code, tests);
+      const broken = judgeCode(code, tests, undefined, step.require);
       if (broken.passed) fail(where, "the broken code already passes, so there is nothing to fix");
     }
     if (EDITABLE.includes(step.kind) && step.kind !== "poke") {
       const solution = W(step.solution);
-      const j = judgeCode(solution, tests, step.bonus_rule);
-      if (!j.passed) fail(where, `solution fails its tests (${j.tests_passed}/${j.tests_total})`);
+      const j = judgeCode(solution, tests, step.bonus_rule, step.require);
+      if (j.missed_rule) fail(where, "solution passes its tests but misses its own require rule");
+      else if (!j.passed) fail(where, `solution fails its tests (${j.tests_passed}/${j.tests_total})`);
       else if (j.bonus === false) fail(where, "solution passes but misses its own bonus rule");
+      if (step.kind === "challenge" && step.starter && judgeCode(W(step.starter), tests, undefined, step.require).passed)
+        fail(where, "the starter code already passes the challenge");
     }
   }
 }

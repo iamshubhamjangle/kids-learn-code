@@ -10,6 +10,8 @@ type Strings = Record<string, string>;
 export interface Voice {
   polly: { voice: string; engine: string; language_code: string };
   browser: { lang: string; rate: number; pitch: number };
+  /** How to say code symbols aloud, e.g. { "\"": "quote mark" } */
+  symbols?: Record<string, string>;
 }
 
 interface Locale {
